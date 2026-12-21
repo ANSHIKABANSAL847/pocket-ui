@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react';
 import type { Session, ZoneName } from './types';
+import pkg from '../package.json';
+
+/** Version of the installed pocket-ui package (read from its own package.json). */
+export const UI_VERSION: string = pkg.version;
 
 /**
  * Shared layout SKELETON rendered by every microfrontend.
@@ -85,6 +89,16 @@ export async function AppFrame({
       </div>
 
       <Html html={frame.footer} />
+
+      <div
+        title="Version of the @anshikabansal847/pocket-ui package installed in this app"
+        style={{
+          position: 'fixed', left: 12, bottom: 12, padding: '6px 10px', borderRadius: 999,
+          background: '#111827', color: '#fff', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,.2)',
+        }}
+      >
+        📦 pocket-ui <b>v{UI_VERSION}</b>
+      </div>
     </div>
   );
 }

@@ -15,7 +15,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./server": "./src/server.ts",
-    "./data": "./src/data.ts"
+    "./data": "./src/data.ts",
+    "./package.json": "./package.json"
   },
   "peerDependencies": {
     "next": "*",
