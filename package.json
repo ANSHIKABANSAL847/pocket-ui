@@ -1,6 +1,6 @@
 {
   "name": "@anshikabansal847/pocket-ui",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Pocket HRMS shared React components: AppFrame skeleton, Card, Badge, Stat, ZoneTabs, session helper and sample data",
   "repository": {
     "type": "git",
