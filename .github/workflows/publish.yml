@@ -16,6 +16,17 @@ jobs:
           node-version: 24
           registry-url: https://npm.pkg.github.com
           scope: '@anshikabansal847'
-      - run: npm publish
+      # A version lower than the current "latest" (e.g. 2.2.0 after 3.0.0) cannot
+      # take the "latest" tag, so it is published under "latest-<major>" instead.
+      - name: npm publish
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          LATEST=$(npm view "$(node -p "require('./package.json').name")" version 2>/dev/null || echo 0.0.0)
+          HIGHEST=$(printf '%s\n%s\n' "$LATEST" "$VERSION" | sort -V | tail -n1)
+          if [ "$HIGHEST" = "$VERSION" ]; then
+            npm publish
+          else
+            npm publish --tag "latest-${VERSION%%.*}"
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
