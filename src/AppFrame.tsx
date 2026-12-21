@@ -94,7 +94,7 @@ export async function AppFrame({
         title="Version of the @anshikabansal847/pocket-ui package installed in this app"
         style={{
           position: 'fixed', left: 12, bottom: 12, padding: '6px 10px', borderRadius: 999,
-          background: '#111827', color: '#fff', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,.2)',
+          background: '#7c3aed', color: '#fff', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,.2)',
         }}
       >
         📦 pocket-ui <b>v{UI_VERSION}</b>

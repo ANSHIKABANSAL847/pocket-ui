@@ -16,7 +16,7 @@ export function Card({ title, children, action }: { title?: string; children: Re
     <section className="card">
       {(title || action) && (
         <div className="card-head">
-          {title && <h3>{title}</h3>}
+          {title && <h3>⭐ {title}</h3>}
           {action}
         </div>
       )}
