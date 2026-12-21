@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Session, ZoneName } from './types';
 import pkg from '../package.json';
+import { Sidebar, type SidebarItem } from './Sidebar';
 
 /** Version of the installed pocket-ui package (read from its own package.json). */
 export const UI_VERSION: string = pkg.version;
@@ -8,10 +9,11 @@ export const UI_VERSION: string = pkg.version;
 /**
  * Shared layout SKELETON rendered by every microfrontend.
  *
- * The header, sidebar and footer are NOT in this file. On every render the
- * app asks the shell for them (GET {SHELL_URL}/ui/frame), and the shell builds
- * them from the files in <repo>/shared-ui. Change those files and every app
- * shows the change on the next request, with no rebuild.
+ * The header and footer are NOT in this file. On every render the app asks the
+ * shell for them (GET {SHELL_URL}/ui/frame), and the shell builds them from
+ * shared-ui on GitHub Pages: change those files and every app shows the change,
+ * with no rebuild. The shell also sends the menu ITEMS; the <Sidebar> component
+ * of this package draws them, so the sidebar's LOOK is versioned with pocket-ui.
  *
  * Links BETWEEN zones are plain <a> tags (full page load into another app).
  * Links INSIDE a zone use next/link in that zone's own pages (soft navigation).
@@ -23,6 +25,9 @@ interface Frame {
   sidebar: string;
   footer: string;
   zoneColor: string;
+  /** Menu items (sent by shells that support <Sidebar>). */
+  nav?: SidebarItem[];
+  comingSoon?: string[];
 }
 
 /** Used only if the shell cannot be reached, so the app keeps working. */
@@ -71,7 +76,7 @@ export async function AppFrame({
       <Html html={frame.header} />
 
       <div className="body">
-        <Html html={frame.sidebar} />
+        {frame.nav ? <Sidebar items={frame.nav} comingSoon={frame.comingSoon} /> : <Html html={frame.sidebar} />}
 
         <main className="content">
           {session ? (

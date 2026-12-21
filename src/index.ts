@@ -2,5 +2,6 @@
 export { AppFrame, UI_VERSION } from './AppFrame';
 export { Badge, Card, Stat } from './primitives';
 export { ZoneTabs } from './ZoneTabs';
+export { Sidebar, SIDEBAR_VERSION, type SidebarItem } from './Sidebar';
 export * from './data';
 export * from './types';
